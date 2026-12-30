@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidéo MP4 du défilement d’une page Web dans Chrome</title>
+<meta name="description" content="Obtenez une vidéo MP4 fluide d’une page Web qui défile : défilement automatique et enregistreur d’écran gratuit, ou en un clic, sans rien enregistrer.">
+<link rel="canonical" href="https://vitrine.metadatamarketer.com/fr/video-defilement-page-web-mp4.html">
+<link rel="alternate" hreflang="en" href="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html"><link rel="alternate" hreflang="fr" href="https://vitrine.metadatamarketer.com/fr/video-defilement-page-web-mp4.html"><link rel="alternate" hreflang="x-default" href="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vidéo MP4 du défilement d’une page Web dans Chrome">
+<meta property="og:description" content="Obtenez une vidéo MP4 fluide d’une page Web qui défile : défilement automatique et enregistreur d’écran gratuit, ou en un clic, sans rien enregistrer.">
+<meta property="og:url" content="https://vitrine.metadatamarketer.com/fr/video-defilement-page-web-mp4.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+  main { max-width: 760px; }
+  h2 { font: 400 30px/1.15 "Instrument Serif", Georgia, "Times New Roman", serif; margin: 40px 0 8px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  li { margin: 6px 0; }
+  img { display: block; max-width: 100%; height: auto; margin: 22px auto; border-radius: 12px; border: 1px solid var(--line); }
+  .lede { font-size: 19px; }
+  .cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; margin: 8px 0 0; }
+  main a.cta { color: var(--paper); }
+  footer a { margin-right: 12px; }
+  @media (max-width: 600px) { h2 { font-size: 26px; } .lede { font-size: 17px; } }
+  pre { background: var(--ink); color: var(--paper); padding: 16px 18px; border-radius: 12px; overflow-x: auto; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+  .tbl { overflow-x: auto; margin: 18px 0; }
+  .tbl table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  .tbl.slim table { min-width: 0; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a class="home" href="index.html"><svg viewBox="6 6 116 116" aria-hidden="true"><path d="M22.67 121.33V49.33A42.67 42.67 0 0 1 108 49.33V121.33Z" fill="none" stroke="#17140F" stroke-width="2.67" stroke-linejoin="round"/><path d="M24 120V49.33A41.33 41.33 0 0 1 106.67 49.33V120Z" fill="#FF5A36"/><path d="M27.69 116.31V49.33A37.64 37.64 0 0 1 102.98 49.33V116.31Z" fill="none" stroke="#F6F1E9" stroke-width="7.38"/><path d="M65.33 15.38V112.62M31.38 61.03H99.29" stroke="#F6F1E9" stroke-width="4.72"/></svg>Vitrine</a><span><a href="comparer.html">Comparaison des prix</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">Conditions</a> · <a href="../scrolling-video-of-webpage-mp4.html" lang="en" hreflang="en">English</a></span></nav>
+  <article>
+  <h1>Faire une vidéo MP4 fluide d’une page Web qui défile dans Chrome</h1>
+  <p class="updated">Vérifié le 30 décembre 2026. Écrit pour Vitrine 1.2.3.</p>
+<p class="lede">Ne faites pas défiler la page à la main. Une roulette de souris avance par crans, et chaque cran se voit dans la vidéo. Laissez plutôt la page défiler toute seule, à vitesse constante, pendant que l’enregistreur de votre ordinateur tourne. Ou sautez l’enregistrement et créez la vidéo à partir d’une capture de page entière. Voici les deux façons. La première ne demande aucune installation.</p>
+<h2>Façon 1 : défilement automatique et enregistreur d’écran</h2>
+<h3>Préparer la page</h3>
+<ol><li>Fermez le bandeau de témoins, la bulle de clavardage et tout ce qui flotte.</li><li>Descendez une fois jusqu’en bas, puis remontez, pour que toutes les images se chargent.</li><li>Donnez à la fenêtre la forme voulue. Pour un format de téléphone, rendez-la étroite.</li><li>Activez le mode Ne pas déranger. Les notifications arrivent toujours au milieu d’une prise.</li></ol>
+<h3>Faire défiler la page toute seule</h3>
+<p>Ouvrez les outils de développement (<strong>F12</strong> sous Windows, <strong>Cmd + Option + I</strong> sur Mac), cliquez sur <strong>Console</strong>, collez ceci et appuyez sur <strong>Entrée</strong>. Fermez ensuite les outils. Vous avez cinq secondes avant le départ.</p>
+<pre><code>setTimeout(() =&gt; {
+  const vitesse = 150 // pixels par seconde : plus petit, plus lent
+  let y = 0, avant = performance.now()
+  requestAnimationFrame(function avancer(maintenant) {
+    y += Math.max(0, vitesse * (maintenant - avant) / 1000); avant = maintenant
+    scrollTo({ top: y, behavior: "instant" })
+    if (y &lt; document.documentElement.scrollHeight - innerHeight) requestAnimationFrame(avancer)
+  })
+}, 5000)</code></pre>
+<p>Chrome peut d’abord vous demander d’écrire une courte phrase pour autoriser le collage. C’est une protection contre la fraude : ne collez que du code de confiance. Pour arrêter le défilement, rechargez la page.</p>
+<p>Une vitesse de 150 convient à une page qu’on doit pouvoir lire. Essayez 300 pour un survol.</p>
+<h3>Enregistrer</h3>
+<ul><li><strong>Mac :</strong> appuyez sur <strong>Maj + Cmd + 5</strong>, choisissez d’enregistrer une partie de l’écran, encadrez la page et lancez l’enregistrement. Vous obtenez un fichier .mov. Pour en faire un MP4, passez par HandBrake ou votre logiciel de montage.</li><li><strong>Windows 11 :</strong> ouvrez l’<strong>Outil Capture d’écran</strong>, passez en mode vidéo, sélectionnez la zone et démarrez. Il enregistre un MP4.</li></ul>
+<p>Coupez les premières et les dernières secondes, et c’est fini.</p>
+<p><strong>Les limites :</strong> la fluidité dépend de ce que fait votre ordinateur au même moment. Une page lourde peut saccader pendant l’enregistrement. Si la page défile dans sa propre zone, comme beaucoup d’applications Web, le code n’a rien à faire bouger. Et une seule coquille dans la page oblige à tout reprendre.</p>
+<h2>Façon 2 : créer la vidéo à partir d’une capture, sans enregistrer</h2>
+<p>Vitrine est une extension Chrome. Elle capture toute la page en une image nette, puis dessine le défilement image par image. Rien n’est filmé, donc rien ne saccade.</p>
+<ol><li>Ajoutez Vitrine depuis le <a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a>.</li><li>Ouvrez la page et appuyez sur <strong>Alt + Maj + S</strong> (Windows) ou <strong>Option + Maj + S</strong> (Mac). Les fenêtres surgissantes, bandeaux de témoins et publicités sont laissés de côté.</li><li>Dans le Studio, allez à <strong>Page en vidéo</strong> et choisissez un format.</li><li>Cliquez sur <strong>Créer la vidéo</strong>. Le MP4 arrive dans votre dossier Téléchargements.</li></ol>
+<img src="../img/fr/reel-whole-page.webp" alt="Une image d’un reel promotionnel fait à partir d’une vidéo « page en vidéo » de Vitrine, en 9:16 : une page fictive dans une fenêtre encadrée. Le titre et la légende font partie du reel, pas de ce que produit Vitrine." width="432" height="768" loading="lazy">
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Format</th><th scope="col">Pixels</th><th scope="col">Idéal pour</th></tr></thead><tbody><tr><th scope="row">16:9</th><td>1920 × 1080</td><td>Diapos, YouTube, X, présentation à un client</td></tr><tr><th scope="row">1:1</th><td>1080 × 1080</td><td>Publications</td></tr><tr><th scope="row">4:5</th><td>1080 × 1350</td><td>Fils LinkedIn et Instagram</td></tr><tr><th scope="row">9:16</th><td>1080 × 1920</td><td>Stories, Reels, Shorts</td></tr></tbody></table></div>
+<p>Les vidéos sont à 60 images par seconde. La durée est réglée pour la lecture, de 6 secondes à 1 minute, et jusqu’à 2 minutes pour une longue page. Un curseur permet de la changer. Si la page est trop longue pour la durée choisie, <strong>Temps forts</strong> s’arrête sur quelques parties au lieu de tout montrer à la course.</p>
+<p><strong>Les limites :</strong> la vidéo part d’une image fixe. Les animations, les vidéos et les effets au survol ne bougent pas. S’il vous les faut, prenez la façon 1.</p>
+<h2>Laquelle choisir?</h2>
+<ul><li><strong>La page a des animations à montrer :</strong> la façon 1.</li><li><strong>Vous voulez un défilement propre et régulier pour une publication, une offre ou un portfolio :</strong> la façon 2.</li><li><strong>La page défile dans une zone, comme une boîte de réception ou un tableau de bord :</strong> la façon 2. Voyez <a href="capture-ecran-zone-defilante.html">comment capturer une zone défilante</a>.</li></ul>
+<h2>Questions fréquentes</h2>
+<h3>Y a-t-il du son?</h3>
+<p>Pas dans les vidéos de Vitrine. Le MP4 est muet : ajoutez une musique ou une voix dans votre logiciel de montage, ou dans l’application où vous publiez. Les enregistreurs d’écran peuvent capter le son si vous l’activez.</p>
+<h3>Le MP4 jouera-t-il sur un iPhone?</h3>
+<p>Oui, si Chrome dispose d’un encodeur H.264, ce qui est le cas habituel. Sinon, Vitrine vous avertit avant que vous ne partagiez un fichier qui pourrait ne pas jouer.</p>
+<h3>Pourquoi le texte est-il si petit sur un téléphone?</h3>
+<p>La page était disposée pour un écran large. Rétrécissez la fenêtre de Chrome avant de capturer ou d’enregistrer, pour que la page passe à sa version pour petit écran.</p>
+<h2>Ce que ça coûte</h2>
+<p>Vitrine est gratuite pour commencer, et les vidéos gratuites portent une petite mention « Fait avec Vitrine ». Les nouveaux utilisateurs ont un essai Pro de 7 jours, sans carte. Pro coûte 24 $ US une seule fois, sans abonnement, et retire la mention. Voyez la <a href="comparer.html">comparaison des prix</a> ou l’<a href="index.html">accueil de Vitrine</a>.</p>
+<p>À lire aussi : <a href="page-web-en-carrousel-linkedin-instagram.html">transformer une page Web en carrousel</a> et <a href="transformer-capture-ecran-en-video-carrousel.html">vidéo ou carrousel, lequel choisir</a>.</p>
+  <p><a class="cta" href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Ajouter Vitrine à Chrome, c’est gratuit</a></p>
+  </article>
+  <footer><a href="index.html">Accueil Vitrine</a><a href="comparer.html">Comparaison des prix</a><a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a><a href="confidentialite.html">Confidentialité</a><br>Vitrine · Mohamed Sbaiti · Québec, Canada · Chrome est une marque de Google LLC.</footer>
+</main>
+</body>
+</html>

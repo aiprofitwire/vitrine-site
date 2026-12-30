@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a smooth scrolling video of a webpage (MP4)</title>
+<meta name="description" content="Get a smooth scrolling MP4 of a webpage in Chrome. A free screen-recorder method with an auto-scroll snippet, and a one-click way with no recording.">
+<link rel="canonical" href="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html">
+<link rel="alternate" hreflang="en" href="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html"><link rel="alternate" hreflang="fr" href="https://vitrine.metadatamarketer.com/fr/video-defilement-page-web-mp4.html"><link rel="alternate" hreflang="x-default" href="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Record a smooth scrolling video of a webpage (MP4)">
+<meta property="og:description" content="Get a smooth scrolling MP4 of a webpage in Chrome. A free screen-recorder method with an auto-scroll snippet, and a one-click way with no recording.">
+<meta property="og:url" content="https://vitrine.metadatamarketer.com/scrolling-video-of-webpage-mp4.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  main { max-width: 760px; }
+  h2 { font: 400 30px/1.15 "Instrument Serif", Georgia, "Times New Roman", serif; margin: 40px 0 8px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  li { margin: 6px 0; }
+  img { display: block; max-width: 100%; height: auto; margin: 22px auto; border-radius: 12px; border: 1px solid var(--line); }
+  .lede { font-size: 19px; }
+  .cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; margin: 8px 0 0; }
+  main a.cta { color: var(--paper); }
+  footer a { margin-right: 12px; }
+  @media (max-width: 600px) { h2 { font-size: 26px; } .lede { font-size: 17px; } }
+  pre { background: var(--ink); color: var(--paper); padding: 16px 18px; border-radius: 12px; overflow-x: auto; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+  .tbl { overflow-x: auto; margin: 18px 0; }
+  .tbl table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  .tbl.slim table { min-width: 0; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a class="home" href="index.html"><svg viewBox="6 6 116 116" aria-hidden="true"><path d="M22.67 121.33V49.33A42.67 42.67 0 0 1 108 49.33V121.33Z" fill="none" stroke="#17140F" stroke-width="2.67" stroke-linejoin="round"/><path d="M24 120V49.33A41.33 41.33 0 0 1 106.67 49.33V120Z" fill="#FF5A36"/><path d="M27.69 116.31V49.33A37.64 37.64 0 0 1 102.98 49.33V116.31Z" fill="none" stroke="#F6F1E9" stroke-width="7.38"/><path d="M65.33 15.38V112.62M31.38 61.03H99.29" stroke="#F6F1E9" stroke-width="4.72"/></svg>Vitrine</a><span><a href="compare.html">Price comparison</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="fr/video-defilement-page-web-mp4.html" lang="fr" hreflang="fr">Français</a></span></nav>
+  <article>
+  <h1>How to record a smooth scrolling video of a webpage in Chrome (MP4)</h1>
+  <p class="updated">Checked December 30, 2026. Written for Vitrine 1.2.3.</p>
+<p class="lede">Do not scroll with your hand. A mouse wheel moves in steps, and every step shows in the video. Let the page scroll itself at a steady speed while your computer’s own recorder runs, or skip the recording and build the video from a full-page capture. Both ways are below, and the first one needs nothing installed.</p>
+<h2>Way 1: Auto-scroll plus your screen recorder</h2>
+<h3>Get the page ready</h3>
+<ol><li>Close the cookie banner, the chat bubble and anything else that floats.</li><li>Scroll to the bottom once, then back to the top, so all the images load.</li><li>Size the window to the shape you want. For a phone format, make it narrow.</li><li>Turn on Do Not Disturb. Notifications always arrive in the middle of a take.</li></ol>
+<h3>Make the page scroll by itself</h3>
+<p>Open DevTools (<strong>F12</strong> on Windows, <strong>Cmd + Option + I</strong> on Mac), click <strong>Console</strong>, paste this and press <strong>Enter</strong>. Then close DevTools. You have five seconds before it starts.</p>
+<pre><code>setTimeout(() =&gt; {
+  const speed = 150 // pixels per second: lower is slower
+  let y = 0, last = performance.now()
+  requestAnimationFrame(function step(now) {
+    y += Math.max(0, speed * (now - last) / 1000); last = now
+    scrollTo({ top: y, behavior: "instant" })
+    if (y &lt; document.documentElement.scrollHeight - innerHeight) requestAnimationFrame(step)
+  })
+}, 5000)</code></pre>
+<p>Chrome may ask you to type “allow pasting” first. It is a protection against scams, so only paste code you trust. To stop the scroll, reload the page.</p>
+<p>A speed of 150 suits a page people should read. Try 300 for a quick overview.</p>
+<h3>Record it</h3>
+<ul><li><strong>Mac:</strong> press <strong>Shift + Cmd + 5</strong>, choose <strong>Record Selected Portion</strong>, draw around the page and click <strong>Record</strong>. You get a .mov file. To turn it into an MP4, use HandBrake or your video editor.</li><li><strong>Windows 11:</strong> open the <strong>Snipping Tool</strong>, switch to video, select the area and click <strong>Start</strong>. It saves an MP4.</li></ul>
+<p>Trim the first and last seconds, and you are done.</p>
+<p><strong>Where it falls short:</strong> the smoothness depends on how busy your computer is. A heavy page can stutter while it is recorded. If the page scrolls inside its own box, like many web apps, the snippet has nothing to move. And one typo in the page means doing the take again.</p>
+<h2>Way 2: Make the video from a capture, with no recording</h2>
+<p>Vitrine is a Chrome extension. It captures the whole page as one sharp image, then draws the scroll frame by frame. Nothing is filmed, so nothing can stutter.</p>
+<ol><li>Add Vitrine from the <a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a>.</li><li>Open the page and press <strong>Alt + Shift + S</strong> (Windows) or <strong>Option + Shift + S</strong> (Mac). Pop-ups, cookie banners and ads are left out.</li><li>In the Studio, go to <strong>Page to video</strong> and pick a size.</li><li>Click <strong>Make video</strong>. The MP4 lands in your Downloads folder.</li></ol>
+<img src="img/en/reel-whole-page.webp" alt="A frame from a promo reel made from a Vitrine page-to-video clip, in 9:16: a made-up page inside a framed window. The headline and caption are part of the reel, not of Vitrine’s output." width="432" height="768" loading="lazy">
+<div class="tbl" tabindex="0"><table><thead><tr><th scope="col">Size</th><th scope="col">Pixels</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row">16:9</th><td>1920 × 1080</td><td>Slides, YouTube, X, a client presentation</td></tr><tr><th scope="row">1:1</th><td>1080 × 1080</td><td>Feed posts</td></tr><tr><th scope="row">4:5</th><td>1080 × 1350</td><td>LinkedIn and Instagram feeds</td></tr><tr><th scope="row">9:16</th><td>1080 × 1920</td><td>Stories, Reels, Shorts</td></tr></tbody></table></div>
+<p>The videos run at 60 frames per second. The length is set for reading, from 6 seconds to 1 minute, and up to 2 minutes for a long page. You can change it with a slider. If the page is too long for the time you chose, <strong>Highlights</strong> pauses on a few parts instead of rushing through all of it.</p>
+<p><strong>Where it falls short:</strong> it is made from a still capture. Animations, playing videos and hover effects do not move. If you need those, use Way 1.</p>
+<h2>Which one should you use?</h2>
+<ul><li><strong>The page has animations you want to show:</strong> Way 1.</li><li><strong>You want a clean, even scroll for a post, a pitch or a portfolio:</strong> Way 2.</li><li><strong>The page scrolls inside a box, like an inbox or a dashboard:</strong> Way 2. See <a href="screenshot-scrolling-container.html">how to capture a scrolling container</a>.</li></ul>
+<h2>Questions</h2>
+<h3>Is there sound?</h3>
+<p>Not from Vitrine. The MP4 is silent, so you can add music or a voice in your editor or in the app where you post. Screen recorders can record sound if you turn it on.</p>
+<h3>Will the MP4 play on an iPhone?</h3>
+<p>Yes, when Chrome has an H.264 encoder, which is the usual case. If yours does not, Vitrine tells you before you share a file that might not play.</p>
+<h3>Why is the text so small on a phone?</h3>
+<p>The page was laid out for a wide screen. Make the Chrome window narrow before you capture or record, so the page switches to its small-screen layout.</p>
+<h2>What it costs</h2>
+<p>Vitrine is free to start, and free videos carry a small “Made with Vitrine” tag. New users get a 7-day Pro trial, no card needed. Pro is $24 once, with no subscription, and removes the tag. See the <a href="compare.html">price comparison</a> or the <a href="index.html">Vitrine home page</a>.</p>
+<p>Related: <a href="webpage-to-linkedin-instagram-carousel.html">turn a webpage into a carousel</a> and <a href="turn-webpage-screenshot-into-video-carousel.html">video or carousel, which one to make</a>.</p>
+  <p><a class="cta" href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Add Vitrine to Chrome, it’s free</a></p>
+  </article>
+  <footer><a href="index.html">Vitrine home</a><a href="compare.html">Price comparison</a><a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a><a href="privacy.html">Privacy</a><br>Vitrine · Mohamed Sbaiti · Québec, Canada · Chrome is a trademark of Google LLC.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove cookie banners and chat bubbles from screenshots</title>
+<meta name="description" content="Take a full-page screenshot without cookie banners, chat bubbles or ads. Delete them by hand, hide them all with one snippet, or let Vitrine do it.">
+<link rel="canonical" href="https://vitrine.metadatamarketer.com/hide-cookie-banners-chat-bubbles-screenshot.html">
+<link rel="alternate" hreflang="en" href="https://vitrine.metadatamarketer.com/hide-cookie-banners-chat-bubbles-screenshot.html"><link rel="alternate" hreflang="fr" href="https://vitrine.metadatamarketer.com/fr/masquer-bandeaux-temoins-clavardage-capture.html"><link rel="alternate" hreflang="x-default" href="https://vitrine.metadatamarketer.com/hide-cookie-banners-chat-bubbles-screenshot.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Remove cookie banners and chat bubbles from screenshots">
+<meta property="og:description" content="Take a full-page screenshot without cookie banners, chat bubbles or ads. Delete them by hand, hide them all with one snippet, or let Vitrine do it.">
+<meta property="og:url" content="https://vitrine.metadatamarketer.com/hide-cookie-banners-chat-bubbles-screenshot.html">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+  main { max-width: 760px; }
+  h2 { font: 400 30px/1.15 "Instrument Serif", Georgia, "Times New Roman", serif; margin: 40px 0 8px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  li { margin: 6px 0; }
+  img { display: block; max-width: 100%; height: auto; margin: 22px auto; border-radius: 12px; border: 1px solid var(--line); }
+  .lede { font-size: 19px; }
+  .cta { display: inline-block; background: var(--ink); color: var(--paper); padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600; margin: 8px 0 0; }
+  main a.cta { color: var(--paper); }
+  footer a { margin-right: 12px; }
+  @media (max-width: 600px) { h2 { font-size: 26px; } .lede { font-size: 17px; } }
+  pre { background: var(--ink); color: var(--paper); padding: 16px 18px; border-radius: 12px; overflow-x: auto; font: 14px/1.55 ui-monospace, Menlo, Consolas, monospace; }
+  .tbl { overflow-x: auto; margin: 18px 0; }
+  .tbl table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  .tbl.slim table { min-width: 0; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a class="home" href="index.html"><svg viewBox="6 6 116 116" aria-hidden="true"><path d="M22.67 121.33V49.33A42.67 42.67 0 0 1 108 49.33V121.33Z" fill="none" stroke="#17140F" stroke-width="2.67" stroke-linejoin="round"/><path d="M24 120V49.33A41.33 41.33 0 0 1 106.67 49.33V120Z" fill="#FF5A36"/><path d="M27.69 116.31V49.33A37.64 37.64 0 0 1 102.98 49.33V116.31Z" fill="none" stroke="#F6F1E9" stroke-width="7.38"/><path d="M65.33 15.38V112.62M31.38 61.03H99.29" stroke="#F6F1E9" stroke-width="4.72"/></svg>Vitrine</a><span><a href="compare.html">Price comparison</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="fr/masquer-bandeaux-temoins-clavardage-capture.html" lang="fr" hreflang="fr">Français</a></span></nav>
+  <article>
+  <h1>How to take a full-page screenshot without cookie banners, chat bubbles or ads</h1>
+  <p class="updated">Checked December 30, 2026. Written for Vitrine 1.2.3.</p>
+<p class="lede">The quickest free fix: right-click the banner, choose <strong>Inspect</strong>, and press <strong>Delete</strong> on your keyboard. The banner is gone until you reload, and you can take your screenshot. That works for one banner on one page. Below: how to clear everything at once, why these boxes spoil long screenshots, and how to skip the job entirely.</p>
+<h2>Why they end up in the picture</h2>
+<p>Cookie banners, chat bubbles and “back to top” buttons are pinned to the window, not to the page. When you scroll, they stay put. A tool that scrolls and stitches can photograph the same bubble on every screen, so it turns up five times down your image. A tool that takes the page in one go leaves the banner lying across whatever text is under it.</p>
+<p>Some cookie walls also lock scrolling until you answer. Then the bottom of the page may never load.</p>
+<h2>Fix 1: Delete the box yourself</h2>
+<ol><li>Right-click the banner or bubble and choose <strong>Inspect</strong>. Chrome’s DevTools opens with that part of the page selected.</li><li>Look at the page while you move up a line or two in the code. When the whole banner lights up, you have the right line.</li><li>Press <strong>Delete</strong>. If you went too far, <strong>Ctrl + Z</strong> (<strong>Cmd + Z</strong> on Mac) brings it back.</li><li>Repeat for the chat bubble, then take the screenshot.</li></ol>
+<p>Nothing changes on the website. You edited your own copy, and a reload restores it.</p>
+<h2>Fix 2: Hide every pinned box with one snippet</h2>
+<p>If a page has four of them, use the console. Open DevTools (<strong>F12</strong> on Windows, <strong>Cmd + Option + I</strong> on Mac), click <strong>Console</strong>, paste this and press <strong>Enter</strong>:</p>
+<pre><code>document.querySelectorAll("body *").forEach((el) =&gt; {
+  const position = getComputedStyle(el).position
+  if (position === "fixed" || position === "sticky") el.style.setProperty("display", "none", "important")
+})
+document.documentElement.style.setProperty("overflow", "auto", "important")
+document.body.style.setProperty("overflow", "auto", "important")</code></pre>
+<p>It hides everything pinned to the window and lets a locked page scroll again. Two things to know:</p>
+<ul><li><strong>Chrome may ask you to type “allow pasting” first.</strong> That warning protects people from scams. Only paste code you understand, from a source you trust.</li><li><strong>It takes the pinned menu too.</strong> If you want the site’s header in the shot, use Fix 1 instead.</li></ul>
+<p>Then press <strong>Ctrl + Shift + P</strong> (<strong>Cmd + Shift + P</strong> on Mac), type “screenshot” and choose <strong>Capture full size screenshot</strong>.</p>
+<h2>What about the ads?</h2>
+<p>Ads usually sit in the page, not on top of it, so the snippet leaves them in. You can delete them one by one, or use an ad blocker, which changes the page you capture. We compare those options, with reader mode and online tools, in <a href="screenshot-webpage-without-ads-popups.html">five ways to screenshot a page without ads</a>.</p>
+<h2>Fix 3: Let the screenshot tool hide them</h2>
+<p>Vitrine is a Chrome extension that does the clearing as part of the capture.</p>
+<ol><li>Add Vitrine from the <a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a>.</li><li>Open the page and press <strong>Alt + Shift + S</strong> (Windows) or <strong>Option + Shift + S</strong> (Mac).</li><li>Copy the result, or download it as PNG, JPG or PDF.</li></ol>
+<p>Before the shot it hides cookie banners, chat bubbles, pop-ups, ads and the empty boxes ads leave behind. If a cookie wall has locked the page, it unlocks the scrolling. The site’s header shows once, at the top. When the capture ends, everything goes back where it was.</p>
+<img src="img/en/before.webp" alt="A made-up coffee shop page covered by a banner ad, a pop-up, a video ad and a cookie banner." width="1100" height="1100" loading="lazy">
+<img src="img/en/after-full.webp" alt="The same page captured by Vitrine from top to bottom, without the ads or the pop-up, framed on the Vermilion backdrop." width="1000" height="2025" loading="lazy">
+<p>Both pictures show a made-up page. The second is a real Vitrine capture of it.</p>
+<p>No tool recognises every banner on the web. If one slips through, delete it with Fix 1 and capture again. If Vitrine hides something you wanted, switch off “Hide pop-ups and cookie banners” or “Hide ads” in its Settings.</p>
+<h2>Questions</h2>
+<h3>Does hiding a cookie banner accept the cookies?</h3>
+<p>No. Hiding or deleting the box is not an answer to it. The site still has no choice from you, and it will ask again on your next visit.</p>
+<h3>Can I do this on a page I am signed in to?</h3>
+<p>Yes, with all three fixes. They work on the page already open in your own browser. Online screenshot tools load the page themselves, so they usually see a sign-in screen.</p>
+<h3>Is it fair to leave these things out?</h3>
+<p>For a portfolio, a presentation or a design review, yes. If the picture has to show exactly what a visitor saw, for a complaint or an audit, leave everything in, and consider <a href="screenshot-with-url-and-date.html">adding the address and date</a>.</p>
+<h2>What Vitrine costs</h2>
+<p>Vitrine is free to start, and full-page capture without the clutter stays free. New users also get a 7-day Pro trial, no card needed. Pro is $24 once, with no subscription. See the <a href="compare.html">price comparison</a> or the <a href="index.html">Vitrine home page</a>.</p>
+<p>Related: <a href="full-page-screenshot-chrome.html">take a full page screenshot in Chrome</a> and <a href="screenshot-scrolling-container.html">screenshot a scrolling box inside a page</a>.</p>
+  <p><a class="cta" href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Add Vitrine to Chrome, it’s free</a></p>
+  </article>
+  <footer><a href="index.html">Vitrine home</a><a href="compare.html">Price comparison</a><a href="https://chromewebstore.google.com/detail/hekcbpbmdcianiheknaajkidemaaeaeb?utm_source=vitrine_site&amp;utm_medium=guide&amp;utm_campaign=guides">Chrome Web Store</a><a href="privacy.html">Privacy</a><br>Vitrine · Mohamed Sbaiti · Québec, Canada · Chrome is a trademark of Google LLC.</footer>
+</main>
+</body>
+</html>
